@@ -48,7 +48,7 @@ class HSLColor extends AbstractColor
 
     private static function hueToRGB($m1, $m2, $h)
     {
-        if ($h) {
+        if ($h < 0) {
             $h += 1;
         }
         if ($h > 1) {
