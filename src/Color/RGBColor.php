@@ -69,7 +69,7 @@ class RGBColor extends AbstractColor
         } else {
             switch ($max) {
                 case $this->_red:
-                    $h = fmod(($this->_green - $this->_blue)/ $deltaMaxMin, 6);
+                    $h = fmod(fmod(($this->_green - $this->_blue) / $deltaMaxMin, 6) + 6, 6);
                     break;
 
                 case $this->_green:
