@@ -31,7 +31,8 @@ class ColorCutQuantizer
             $vbox = $pq->extract();
 
             if (!$vbox->canSplit()) {
-                // No more boxes to split, so break;
+                // No more boxes to split, so re-insert and break;
+                $pq->insert($vbox, $vbox->getVolume());
                 break;
             }
 
@@ -103,7 +104,13 @@ class Vbox
 
     public function canSplit()
     {
-        return count($this->swatches) > 1;
+        if (count($this->swatches) <= 1) {
+            return false;
+        }
+
+        list($reds, $greens, $blues) = $this->getColorComponents('red', 'green', 'blue');
+
+        return max($reds) > min($reds) || max($greens) > min($greens) || max($blues) > min($blues);
     }
 
     /**
@@ -125,7 +132,7 @@ class Vbox
 
         $dimensionMidpoint = $this->midPoint($longestDimension);
 
-        for ($i = 0; $i < count($this->swatches); $i++) {
+        for ($i = 1; $i < count($this->swatches); $i++) {
             $swatch = $this->swatches[$i];
 
             if ($swatch->getColor()->asRGBColor()->$longestDimension >= $dimensionMidpoint) {
@@ -133,7 +140,7 @@ class Vbox
             }
         }
 
-        return 0;
+        return 1;
     }
 
     private function midPoint($dimension)
