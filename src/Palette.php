@@ -76,6 +76,10 @@ class Palette
 
     private function findMaxPopulation()
     {
+        if (empty($this->swatches)) {
+            return 0;
+        }
+
         return max(array_map(function (Swatch $swatch) {
             return $swatch->getPopulation();
         }, $this->swatches));
